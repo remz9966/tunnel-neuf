@@ -1,0 +1,270 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Guide gratuit : acheter dans le neuf sans se faire avoir",
+  "description": "Recevez le guide des 17 points à vérifier avant de réserver en VEFA. Gratuit, par Tunnel Neuf, conseiller indépendant côté acheteur.",
+  "url": "https://tunnelneuf.fr/guide-achat-neuf/",
+  "isPartOf": { "@type": "WebSite", "url": "https://tunnelneuf.fr" }
+};
+---
+
+<Layout
+  title="Guide gratuit achat neuf VEFA — Tunnel Neuf"
+  description="Recevez les 17 points à vérifier avant de réserver en VEFA : clauses, questions promoteur, leviers de négociation, livraison. Gratuit, sans engagement."
+  schema={schema}
+>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <span class="logo-dot"></span>
+          Tunnel Neuf
+        </a>
+        <p class="header-tagline">Le neuf, côté acheteur.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero capture -->
+    <section class="section lp-hero">
+      <div class="container">
+        <div class="lp-grid">
+          <!-- Left: value prop -->
+          <div class="lp-left">
+            <span class="badge">Guide gratuit</span>
+            <h1>Avant d'acheter dans le neuf, faites analyser votre projet par un conseiller côté acheteur.</h1>
+            <p class="lp-sub">
+              Budget, ville, programme, financement, garanties : Tunnel Neuf vous aide à
+              clarifier les bons choix avant de signer.
+            </p>
+
+            <ul class="lp-bullets">
+              <li>
+                <span class="bullet-icon">✓</span>
+                <span>Les 17 clauses VEFA à vérifier avant toute signature</span>
+              </li>
+              <li>
+                <span class="bullet-icon">✓</span>
+                <span>Les questions à poser au promoteur (et celles à éviter)</span>
+              </li>
+              <li>
+                <span class="bullet-icon">✓</span>
+                <span>Les leviers de négociation possibles, sans promesse de remise</span>
+              </li>
+              <li>
+                <span class="bullet-icon">✓</span>
+                <span>Les points de vigilance à la livraison</span>
+              </li>
+            </ul>
+
+            <!-- Reassurance blocks -->
+            <div class="reassurance-grid">
+              <div class="reassurance-item">
+                <strong>Pas vendeur de programme</strong>
+                <p>Nous ne sommes pas un promoteur. Notre rôle est de vous aider à comparer et comprendre avant de décider.</p>
+              </div>
+              <div class="reassurance-item">
+                <strong>Gratuit pour l'acheteur</strong>
+                <p>Vous ne payez pas d'honoraires. Nous sommes rémunérés par le promoteur si votre achat aboutit.</p>
+              </div>
+              <div class="reassurance-item">
+                <strong>Jusqu'aux clés</strong>
+                <p>L'accompagnement peut continuer après la réservation : financement, livraison, réserves.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: form -->
+          <div class="lp-right">
+            <div class="form-card">
+              <h2>Recevoir mon diagnostic gratuit</h2>
+              <p class="form-card-sub">Un conseiller Tunnel Neuf analyse votre projet et vous recontacte sous 24–48 h ouvrables.</p>
+
+              <form
+                action="/merci-guide/"
+                method="GET"
+                class="capture-form"
+                novalidate
+              >
+                <div class="form-group">
+                  <label for="prenom">Prénom</label>
+                  <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required autocomplete="given-name" />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" placeholder="vous@email.com" required autocomplete="email" />
+                </div>
+                <div class="form-group">
+                  <label for="telephone">Téléphone <span class="optional">(optionnel)</span></label>
+                  <input type="tel" id="telephone" name="telephone" placeholder="06 …" autocomplete="tel" />
+                </div>
+                <div class="form-group">
+                  <label for="ville">Ville ou zone recherchée</label>
+                  <input type="text" id="ville" name="ville" placeholder="Toulouse, Lyon, Bordeaux…" required />
+                </div>
+                <div class="form-group">
+                  <label for="type">Type de projet</label>
+                  <select id="type" name="type" required>
+                    <option value="">Choisissez…</option>
+                    <option value="rp">Résidence principale</option>
+                    <option value="invest">Investissement</option>
+                    <option value="indefini">Pas encore défini</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="budget">Budget estimé</label>
+                  <select id="budget" name="budget">
+                    <option value="">Sélectionnez…</option>
+                    <option value="lt200k">Moins de 200 000 €</option>
+                    <option value="200-300k">200 000 – 300 000 €</option>
+                    <option value="300-400k">300 000 – 400 000 €</option>
+                    <option value="400-500k">400 000 – 500 000 €</option>
+                    <option value="gt500k">Plus de 500 000 €</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="horizon">Horizon d'achat</label>
+                  <select id="horizon" name="horizon">
+                    <option value="">Sélectionnez…</option>
+                    <option value="0-3m">0 – 3 mois</option>
+                    <option value="3-6m">3 – 6 mois</option>
+                    <option value="6-12m">6 – 12 mois</option>
+                    <option value="plus">Plus tard</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="programme">Avez-vous déjà identifié un programme ?</label>
+                  <select id="programme" name="programme">
+                    <option value="">Sélectionnez…</option>
+                    <option value="oui">Oui</option>
+                    <option value="non">Non, je cherche encore</option>
+                  </select>
+                </div>
+
+                <label class="consent-label">
+                  <input type="checkbox" name="consent" required />
+                  <span>
+                    J'accepte d'être recontacté(e) par Tunnel Neuf à propos de mon projet immobilier.
+                    Vos données ne sont pas revendues.
+                  </span>
+                </label>
+
+                <button type="submit" class="btn btn-accent btn-lg" style="width:100%;margin-top:4px;">
+                  Demander mon diagnostic gratuit →
+                </button>
+                <p class="form-note" style="text-align:center;">
+                  Sans engagement. Réponse sous 24 à 48 h ouvrables.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audit variant section -->
+    <section class="section audit-section">
+      <div class="container">
+        <div class="audit-card">
+          <div class="audit-text">
+            <h2>Vous avez déjà repéré un programme ?<br>Faites-le analyser avant de réserver.</h2>
+            <p>
+              Prix, emplacement, prestations, garanties, calendrier, marge de négociation :
+              obtenez une lecture critique avant de vous engager.
+            </p>
+            <ul class="audit-bullets">
+              <li>Analyse du prix au m² et de l'emplacement</li>
+              <li>Lecture des prestations et points de vigilance</li>
+              <li>Identification des questions à poser au promoteur</li>
+              <li>Avis sur les leviers de négociation possibles</li>
+            </ul>
+            <p class="audit-note">
+              Un programme neuf peut être une bonne opportunité, mais aussi cacher des compromis :
+              délai, exposition, stationnement, charges, prestations ou prix trop élevé pour le secteur.
+            </p>
+          </div>
+          <div class="audit-form-box">
+            <h3>Faire auditer ce programme</h3>
+            <form action="/merci-guide/" method="GET" class="audit-form" novalidate>
+              <div class="form-group">
+                <label for="audit-programme">Nom ou lien du programme</label>
+                <input type="text" id="audit-programme" name="programme_nom" placeholder="Ex. : Le Carré Saint-Agne, Toulouse" />
+              </div>
+              <div class="form-group">
+                <label for="audit-email">Email</label>
+                <input type="email" id="audit-email" name="email" placeholder="vous@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="audit-tel">Téléphone <span class="optional">(optionnel)</span></label>
+                <input type="tel" id="audit-tel" name="telephone" placeholder="06 …" />
+              </div>
+              <label class="consent-label">
+                <input type="checkbox" name="consent" required />
+                <span>J'accepte d'être recontacté(e) par Tunnel Neuf.</span>
+              </label>
+              <button type="submit" class="btn btn-primary" style="width:100%">
+                Recevoir un avis indépendant →
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 Tunnel Neuf — <a href="/" style="color:#94a3b8;">Retour à l'accueil</a></span>
+        <span style="font-size:.75rem;color:#475569;">
+          Rémunéré par le promoteur si achat aboutit. Aucun honoraire à l'acheteur.
+          Aucune remise garantie. Conseil non contractuel.
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .header-tagline { font-size: .875rem; color: var(--color-ink-muted); display: none; }
+    @media (min-width: 640px) { .header-tagline { display: block; } }
+
+    .lp-hero { padding-top: 48px; }
+    .lp-grid { display: grid; gap: 48px; }
+    @media (min-width: 960px) { .lp-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    .lp-left { display: flex; flex-direction: column; gap: 24px; }
+    .lp-sub { font-size: 1.0625rem; }
+    .lp-bullets { display: flex; flex-direction: column; gap: 12px; }
+    .lp-bullets li { display: flex; gap: 12px; align-items: flex-start; font-size: .9375rem; color: var(--color-ink-muted); }
+    .bullet-icon { color: var(--color-success); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    .reassurance-grid { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .reassurance-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .reassurance-item { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 18px; }
+    .reassurance-item strong { font-size: .875rem; display: block; margin-bottom: 6px; color: var(--color-ink); }
+    .reassurance-item p { font-size: .8125rem; margin: 0; }
+
+    .lp-right { position: sticky; top: 80px; }
+    .form-card { background: var(--color-white); border: 1.5px solid var(--color-border); border-radius: 16px; padding: clamp(24px, 3vw, 40px); box-shadow: 0 8px 40px rgba(15,23,42,.08); }
+    .form-card h2 { font-size: 1.25rem; margin-bottom: 6px; }
+    .form-card-sub { font-size: .875rem; margin-bottom: 20px; }
+    .capture-form { display: flex; flex-direction: column; gap: 14px; }
+    .optional { font-size: .8rem; color: var(--color-ink-muted); font-weight: 400; }
+
+    .audit-section { background: var(--color-surface-alt); }
+    .audit-card { display: grid; gap: 40px; background: var(--color-white); border-radius: 16px; padding: clamp(28px, 4vw, 48px); border: 1px solid var(--color-border); }
+    @media (min-width: 900px) { .audit-card { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .audit-text { display: flex; flex-direction: column; gap: 16px; }
+    .audit-bullets { display: flex; flex-direction: column; gap: 10px; padding-left: 4px; }
+    .audit-bullets li { font-size: .9375rem; color: var(--color-ink-muted); display: flex; gap: 10px; align-items: flex-start; }
+    .audit-bullets li::before { content: '→'; color: var(--color-primary); font-weight: 700; flex-shrink: 0; }
+    .audit-note { font-size: .875rem; background: var(--color-accent-light); border-left: 3px solid var(--color-accent); padding: 14px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .audit-form-box { background: var(--color-surface); border-radius: var(--radius-card); padding: 28px; }
+    .audit-form-box h3 { margin-bottom: 16px; }
+    .audit-form { display: flex; flex-direction: column; gap: 14px; }
+  </style>
+</Layout>

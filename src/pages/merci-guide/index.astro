@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Merci — Tunnel Neuf"
+  description="Votre demande a bien été reçue. Un conseiller Tunnel Neuf vous recontacte sous 24–48 h ouvrables."
+  noIndex={true}
+>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <span class="logo-dot"></span>
+          Tunnel Neuf
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section merci-section">
+      <div class="container">
+        <div class="merci-inner">
+          <div class="merci-icon" aria-hidden="true">✓</div>
+          <h1>Merci, votre demande a bien été envoyée.</h1>
+          <p>
+            Un conseiller Tunnel Neuf va analyser les premiers éléments de votre projet
+            et vous recontacter sous <strong>24 à 48 h ouvrables</strong>.
+          </p>
+          <p>
+            Si vous avez déjà une brochure, un plan ou une grille de prix, gardez-les sous
+            la main pour le premier échange — ça nous fera gagner du temps.
+          </p>
+
+          <div class="merci-next">
+            <h2>En attendant</h2>
+            <div class="next-cards">
+              <div class="next-card">
+                <div class="next-num">1</div>
+                <div>
+                  <strong>Vérifiez votre boîte mail</strong>
+                  <p>Vous allez recevoir un email de confirmation avec les prochaines étapes.</p>
+                </div>
+              </div>
+              <div class="next-card">
+                <div class="next-num">2</div>
+                <div>
+                  <strong>Préparez vos questions</strong>
+                  <p>Programme, budget, financement, délais — notez ce qui vous préoccupe le plus.</p>
+                </div>
+              </div>
+              <div class="next-card">
+                <div class="next-num">3</div>
+                <div>
+                  <strong>Un conseiller vous rappelle</strong>
+                  <p>Échange de 20–30 min pour qualifier votre projet et vous proposer une short-list.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="merci-cta-group">
+            <a href="/guide-achat-neuf/" class="btn btn-accent btn-lg">
+              Faire analyser mon projet gratuitement
+            </a>
+            <a href="/" class="btn btn-secondary">
+              Retour à l'accueil
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .merci-section { text-align: center; }
+    .merci-inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; align-items: center; }
+    .merci-inner h1 { font-size: clamp(1.5rem, 3vw, 2rem); }
+    .merci-inner p { max-width: 520px; }
+    .merci-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #f0fdf4;
+      color: var(--color-success);
+      font-size: 2rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #bbf7d0;
+    }
+    .merci-next { width: 100%; text-align: left; }
+    .merci-next h2 { font-size: 1.25rem; margin-bottom: 20px; text-align: center; }
+    .next-cards { display: flex; flex-direction: column; gap: 16px; }
+    .next-card {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+    }
+    .next-num {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: var(--color-primary);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .875rem; font-weight: 700;
+    }
+    .next-card strong { display: block; margin-bottom: 4px; font-size: .9375rem; }
+    .next-card p { font-size: .875rem; margin: 0; }
+    .merci-cta-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+  </style>
+</Layout>

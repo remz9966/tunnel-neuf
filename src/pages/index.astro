@@ -1,0 +1,556 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Tunnel Neuf",
+  "description": "Conseiller indépendant côté acheteur dans l'immobilier neuf. Comparez les programmes, négociez, et sécurisez votre achat VEFA gratuitement.",
+  "url": "https://tunnelneuf.fr",
+  "areaServed": {
+    "@type": "Country",
+    "name": "France"
+  },
+  "serviceType": "Conseil en immobilier neuf",
+  "priceRange": "Gratuit pour l'acheteur",
+  "sameAs": []
+};
+
+const steps = [
+  { n: '01', title: 'Diagnostic projet', text: 'Budget, ville, horizon, résidence principale ou investissement.' },
+  { n: '02', title: 'Sélection objective', text: 'Short-list de programmes adaptés, avec points forts et points faibles.' },
+  { n: '03', title: 'Analyse critique', text: 'Prix au m², emplacement, prestations, calendrier, garanties.' },
+  { n: '04', title: 'Négociation', text: 'Identification des leviers réalistes selon le programme et votre dossier.' },
+  { n: '05', title: 'Sécurisation', text: 'Contrat de réservation, financement, garanties VEFA, points de vigilance.' },
+  { n: '06', title: 'Suivi jusqu\'aux clés', text: 'Appels de fonds, livraison, réserves, prochaines étapes.' },
+];
+
+const faqs = [
+  {
+    q: "C'est vraiment gratuit ?",
+    a: "Oui, gratuit pour l'acheteur. Tunnel Neuf est rémunéré par le promoteur si votre achat aboutit, comme un courtier peut être rémunéré par une banque. Vous ne payez aucuns honoraires.",
+  },
+  {
+    q: "Vous êtes un promoteur ?",
+    a: "Non. Tunnel Neuf n'est pas un promoteur. Nous sommes un conseiller indépendant côté acheteur : nous comparons les programmes, expliquons les compromis et vous aidons à choisir. Si un programme n'est pas cohérent avec votre projet, notre rôle est de vous le dire.",
+  },
+  {
+    q: "Est-ce que vous pouvez vraiment négocier dans le neuf ?",
+    a: "Parfois oui, selon le programme, le stock, le timing commercial et le profil du dossier. Nous ne promettons pas une remise, mais nous identifions les leviers possibles : prix, frais, prestations, stationnement.",
+  },
+  {
+    q: "Vous remplacez mon notaire ou mon courtier ?",
+    a: "Non. Tunnel Neuf accompagne et vulgarise le parcours, mais ne remplace pas les professionnels réglementés. Pour le financement, l'acte authentique ou les conseils fiscaux, nous vous orientons vers les bons interlocuteurs.",
+  },
+];
+---
+
+<Layout
+  title="Tunnel Neuf — Conseiller indépendant côté acheteur dans le neuf"
+  description="Comparez les programmes neufs, négociez les bons leviers et sécurisez votre achat VEFA avec un conseiller indépendant. Gratuit pour l'acheteur, accompagné jusqu'aux clés."
+  schema={schema}
+>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <span class="logo-dot"></span>
+          Tunnel Neuf
+        </a>
+        <nav class="nav" aria-label="Navigation principale">
+          <a href="#comment-ca-marche">Comment ça marche</a>
+          <a href="#guide">Guide gratuit</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href="/guide-achat-neuf/" class="btn btn-primary" style="font-size:.9rem;padding:10px 20px;">
+          Faire analyser mon projet
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="section hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="badge">Conseil indépendant dans le neuf</span>
+            <h1 class="hero-h1">
+              Achetez dans le neuf avec un&nbsp;conseiller qui défend vos&nbsp;intérêts.
+            </h1>
+            <p class="hero-sub">
+              Tunnel Neuf vous aide à comparer les programmes, négocier les bons leviers et
+              sécuriser votre achat, gratuitement pour vous, de la recherche jusqu'à la
+              remise des clés.
+            </p>
+            <div class="hero-ctas">
+              <a href="/guide-achat-neuf/" class="btn btn-accent btn-lg">
+                Faire analyser mon projet
+              </a>
+              <a href="#comment-ca-marche" class="btn btn-secondary btn-lg">
+                Comprendre l'accompagnement
+              </a>
+            </div>
+            <p class="hero-microcopy">
+              Gratuit pour l'acheteur — Rémunéré par le promoteur si votre achat aboutit.
+            </p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <span class="hero-card-badge">Analyse de programme</span>
+              </div>
+              <div class="hero-card-body">
+                <div class="hero-tag hero-tag--ok">✓ Emplacement cohérent</div>
+                <div class="hero-tag hero-tag--ok">✓ Prix dans la fourchette marché</div>
+                <div class="hero-tag hero-tag--warn">⚠ Délai livraison à vérifier</div>
+                <div class="hero-tag hero-tag--ok">✓ Garanties VEFA complètes</div>
+                <div class="hero-tag hero-tag--warn">⚠ Charges copropriété élevées</div>
+              </div>
+              <p class="hero-card-note">Lecture critique avant réservation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust strip -->
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Sélection multi-promoteurs</strong>
+            <span>pas un stock imposé</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div class="trust-item">
+            <strong>Analyse avant réservation</strong>
+            <span>prix, emplacement, garanties</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div class="trust-item">
+            <strong>Accompagnement jusqu'aux clés</strong>
+            <span>livraison et réserves inclus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem section -->
+    <section class="section problem-section">
+      <div class="container">
+        <div class="problem-grid">
+          <div class="problem-text">
+            <h2>Dans le neuf, le vendeur<br>est rarement votre conseiller.</h2>
+            <p>
+              Le promoteur vend son programme. Les portails transmettent vos coordonnées.
+              Les vendeurs de défiscalisation parlent souvent produit avant de parler projet.
+              Résultat : beaucoup d'acheteurs avancent seuls, avec des questions importantes
+              sur le prix, le contrat, le financement, les garanties et la livraison.
+            </p>
+            <p class="problem-punchline">
+              Tunnel Neuf remet un conseiller côté acheteur dans l'équation.
+            </p>
+          </div>
+          <div class="problem-cards">
+            <div class="problem-card problem-card--them">
+              <h3>Sans Tunnel Neuf</h3>
+              <ul>
+                <li>Promoteur : vend son stock</li>
+                <li>Portails : transmettent vos coordonnées</li>
+                <li>Vendeurs : poussent un produit</li>
+                <li>Vous : seul face aux décisions</li>
+              </ul>
+            </div>
+            <div class="problem-card problem-card--us">
+              <h3>Avec Tunnel Neuf</h3>
+              <ul>
+                <li>Sélection objective multi-promoteurs</li>
+                <li>Lecture critique du programme</li>
+                <li>Identification des leviers de négociation</li>
+                <li>Suivi jusqu'à la livraison</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section steps-section" id="comment-ca-marche">
+      <div class="container">
+        <div class="section-header">
+          <h2>Un accompagnement clair, en 6 étapes.</h2>
+          <p>Du premier diagnostic jusqu'à la remise des clés, vous avez un interlocuteur qui suit votre dossier.</p>
+        </div>
+        <div class="steps-grid">
+          {steps.map((step) => (
+            <div class="step-item">
+              <div class="step-number">{step.n}</div>
+              <div class="step-content">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing / free -->
+    <section class="section pricing-section">
+      <div class="container">
+        <div class="pricing-inner">
+          <div class="pricing-text">
+            <h2>Gratuit pour vous,<br>transparent dans son modèle.</h2>
+            <p>
+              Vous ne payez pas d'honoraires à Tunnel Neuf. Notre rémunération vient
+              du promoteur si votre achat se concrétise. Ce modèle permet de vous
+              accompagner sans frais directs, tout en vous donnant une lecture plus
+              claire des programmes disponibles.
+            </p>
+            <details class="why-free">
+              <summary>Pourquoi c'est gratuit ?</summary>
+              <div class="faq-answer">
+                Les promoteurs prévoient des budgets de commercialisation pour vendre
+                leurs programmes. Tunnel Neuf utilise ce modèle pour vous accompagner
+                côté acheteur, avec une lecture critique du programme et un suivi jusqu'aux
+                clés. Le point important : notre accompagnement ne vous ajoute pas de
+                frais d'agence à payer.
+              </div>
+            </details>
+          </div>
+          <div class="pricing-checklist">
+            <div class="checklist-item">
+              <span class="check">✓</span>
+              <span>0 € d'honoraires pour l'acheteur</span>
+            </div>
+            <div class="checklist-item">
+              <span class="check">✓</span>
+              <span>Rémunération promoteur seulement si achat aboutit</span>
+            </div>
+            <div class="checklist-item">
+              <span class="check">✓</span>
+              <span>Même prix public promoteur, avec accompagnement en plus</span>
+            </div>
+            <div class="checklist-item">
+              <span class="check">✓</span>
+              <span>Transparence totale sur le modèle économique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lead magnet -->
+    <section class="section lead-section" id="guide">
+      <div class="container">
+        <div class="lead-card">
+          <div class="lead-text">
+            <span class="badge">Guide gratuit</span>
+            <h2>Les 17 points à vérifier<br>avant de réserver en VEFA</h2>
+            <p>
+              Clauses à contrôler, questions à poser au promoteur, leviers de
+              négociation possibles. Un outil concret pour avancer informé.
+            </p>
+            <ul class="lead-bullets">
+              <li>Les clauses VEFA à vérifier avant signature</li>
+              <li>Les questions à poser au promoteur</li>
+              <li>Les marges de négociation possibles</li>
+              <li>Les points de vigilance à la livraison</li>
+            </ul>
+          </div>
+          <div class="lead-form-box">
+            <h3>Recevoir le guide</h3>
+            <form
+              action="/merci-guide/"
+              method="GET"
+              class="lead-form"
+              id="lead-form-home"
+              novalidate
+            >
+              <div class="form-group">
+                <label for="email-home">Email</label>
+                <input
+                  type="email"
+                  id="email-home"
+                  name="email"
+                  placeholder="vous@email.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="ville-home">Ville du projet</label>
+                <input
+                  type="text"
+                  id="ville-home"
+                  name="ville"
+                  placeholder="Toulouse, Lyon, Paris…"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="type-home">Type de projet</label>
+                <select id="type-home" name="type" required>
+                  <option value="">Choisissez…</option>
+                  <option value="rp">Résidence principale</option>
+                  <option value="invest">Investissement</option>
+                  <option value="indefini">Pas encore défini</option>
+                </select>
+              </div>
+              <label class="consent-label">
+                <input type="checkbox" name="consent" required />
+                <span>
+                  J'accepte d'être recontacté(e) par Tunnel Neuf à propos de mon projet.
+                  <a href="#mentions">Mentions légales</a>.
+                </span>
+              </label>
+              <button type="submit" class="btn btn-accent btn-lg" style="width:100%">
+                Télécharger le guide →
+              </button>
+              <p class="form-note">Gratuit, sans spam. Désinscription à tout moment.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="faq-inner">
+          <div class="section-header">
+            <h2>Les questions normales<br>avant de se faire accompagner.</h2>
+          </div>
+          <div class="faq-list">
+            {faqs.map((faq, i) => (
+              <details open={i === 0}>
+                <summary>{faq.q}</summary>
+                <div class="faq-answer">{faq.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="final-cta-inner">
+          <h2>Vous avez un projet dans le neuf ?<br>Faites-le analyser avant de vous engager.</h2>
+          <p>
+            En quelques minutes, partagez votre projet. Un conseiller Tunnel Neuf vous dira
+            si l'accompagnement est pertinent et quelles sont les prochaines étapes.
+          </p>
+          <a href="/guide-achat-neuf/" class="btn btn-accent btn-lg">
+            Demander mon diagnostic gratuit
+          </a>
+          <p class="final-microcopy">Sans engagement. Réponse sous 24 à 48 h ouvrables.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="mentions">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo"><span class="logo-dot"></span>Tunnel Neuf</div>
+          <p>Le conseiller indépendant côté acheteur dans l'immobilier neuf.</p>
+          <p style="margin-top:12px;font-size:.8125rem;">Rémunéré par le promoteur si votre achat aboutit. Aucun honoraire facturé à l'acheteur.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#comment-ca-marche">Comment ça marche</a></li>
+            <li><a href="/guide-achat-neuf/">Guide gratuit</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Mentions</h4>
+          <p style="font-size:.8125rem;">
+            Les informations liées à l'investissement sont données à titre pédagogique.
+            Tunnel Neuf ne remplace pas un notaire, courtier ou conseiller fiscal réglementé.
+            Aucune remise ni rendement n'est garanti.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Tunnel Neuf — Tous droits réservés</span>
+        <span>RGPD · Données personnelles · Contact</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile CTA (shows after scroll) -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <a href="/guide-achat-neuf/" class="btn btn-accent">
+      Recevoir le guide gratuit
+    </a>
+  </div>
+
+  <style>
+    /* Hero */
+    .hero-section { padding-top: 60px; }
+    .hero-grid { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
+    .hero-content { display: flex; flex-direction: column; gap: 24px; }
+    .hero-h1 { color: var(--color-ink); }
+    .hero-sub { font-size: 1.0625rem; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-microcopy { font-size: 0.8125rem; color: var(--color-ink-muted); }
+
+    .hero-visual { display: flex; justify-content: center; }
+    .hero-card {
+      background: var(--color-white);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 40px rgba(15,23,42,.08);
+    }
+    .hero-card-header { margin-bottom: 16px; }
+    .hero-card-badge { font-size: .75rem; font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: .06em; }
+    .hero-card-body { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: .875rem;
+      font-weight: 500;
+    }
+    .hero-tag--ok { background: #f0fdf4; color: #15803d; }
+    .hero-tag--warn { background: #fff7ed; color: #c2410c; }
+    .hero-card-note { font-size: .75rem; color: var(--color-ink-muted); text-align: center; }
+
+    /* Trust strip */
+    .trust-strip {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .trust-strip { flex-direction: row; }
+      .trust-divider { width: 1px; background: var(--color-border); flex-shrink: 0; }
+    }
+    .trust-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 20px 24px;
+    }
+    .trust-item + .trust-item { border-top: 1px solid var(--color-border); }
+    @media (min-width: 640px) { .trust-item + .trust-item { border-top: none; } }
+    .trust-item strong { font-size: .9375rem; color: var(--color-ink); }
+    .trust-item span { font-size: .8125rem; color: var(--color-ink-muted); }
+
+    /* Problem */
+    .problem-section { background: var(--color-surface); }
+    .problem-grid { display: grid; gap: 48px; }
+    @media (min-width: 900px) { .problem-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .problem-text { display: flex; flex-direction: column; gap: 20px; }
+    .problem-punchline { font-size: 1rem; font-weight: 600; color: var(--color-ink); background: var(--color-accent-light); padding: 16px 20px; border-radius: var(--radius-sm); border-left: 3px solid var(--color-accent); }
+    .problem-cards { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .problem-cards { grid-template-columns: 1fr 1fr; } }
+    .problem-card { padding: 24px; border-radius: var(--radius-card); }
+    .problem-card h3 { font-size: .9375rem; margin-bottom: 14px; }
+    .problem-card li { font-size: .875rem; color: var(--color-ink-muted); padding: 6px 0; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 8px; }
+    .problem-card li:last-child { border-bottom: none; }
+    .problem-card li::before { content: '–'; color: var(--color-ink-muted); }
+    .problem-card--them { background: #fef2f2; border: 1px solid #fecaca; }
+    .problem-card--them h3 { color: #991b1b; }
+    .problem-card--them li::before { color: #ef4444; content: '✗'; }
+    .problem-card--us { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .problem-card--us h3 { color: #14532d; }
+    .problem-card--us li::before { color: #16a34a; content: '✓'; }
+
+    /* Steps */
+    .section-header { max-width: 600px; margin: 0 auto 48px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+    .section-header p { font-size: 1.0625rem; }
+    .steps-grid { display: grid; gap: 24px; }
+    @media (min-width: 640px) { .steps-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-item { display: flex; gap: 16px; align-items: flex-start; }
+    .step-number { font-size: .875rem; font-weight: 700; color: var(--color-primary); background: var(--color-primary-light); border-radius: var(--radius-sm); padding: 4px 10px; flex-shrink: 0; min-width: 40px; text-align: center; }
+    .step-content h3 { font-size: 1rem; margin-bottom: 6px; }
+    .step-content p { font-size: .875rem; }
+
+    /* Pricing */
+    .pricing-section { background: var(--color-ink); }
+    .pricing-section h2, .pricing-section h3 { color: var(--color-white); }
+    .pricing-section p { color: #94a3b8; }
+    .pricing-inner { display: grid; gap: 48px; }
+    @media (min-width: 900px) { .pricing-inner { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .pricing-text { display: flex; flex-direction: column; gap: 20px; }
+    .why-free { border-color: #1e293b; }
+    .why-free:first-of-type { border-top-color: #1e293b; }
+    .why-free summary { color: #94a3b8; font-size: .9375rem; }
+    .why-free summary::after { color: #64748b; }
+    .why-free .faq-answer { color: #64748b; }
+    .pricing-checklist { display: flex; flex-direction: column; gap: 16px; background: #1e293b; border-radius: var(--radius-card); padding: 32px; }
+    .checklist-item { display: flex; gap: 12px; align-items: flex-start; }
+    .check { color: #4ade80; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .checklist-item span:last-child { color: #e2e8f0; font-size: .9375rem; }
+
+    /* Lead magnet */
+    .lead-section { background: var(--color-primary-light); }
+    .lead-card {
+      display: grid;
+      gap: 48px;
+      background: var(--color-white);
+      border-radius: 20px;
+      padding: clamp(28px, 4vw, 56px);
+      box-shadow: 0 8px 48px rgba(29,78,216,.1);
+    }
+    @media (min-width: 900px) { .lead-card { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .lead-text { display: flex; flex-direction: column; gap: 20px; }
+    .lead-bullets { display: flex; flex-direction: column; gap: 10px; }
+    .lead-bullets li { font-size: .9375rem; color: var(--color-ink-muted); display: flex; align-items: flex-start; gap: 10px; }
+    .lead-bullets li::before { content: '→'; color: var(--color-primary); font-weight: 700; flex-shrink: 0; }
+    .lead-form-box { background: var(--color-surface); border-radius: var(--radius-card); padding: 28px; }
+    .lead-form-box h3 { font-size: 1.125rem; margin-bottom: 20px; }
+    .lead-form { display: flex; flex-direction: column; gap: 16px; }
+    .consent-label { display: flex; gap: 10px; align-items: flex-start; font-size: .8125rem; color: var(--color-ink-muted); cursor: pointer; }
+    .consent-label input { margin-top: 2px; flex-shrink: 0; }
+
+    /* FAQ */
+    .faq-inner { max-width: 720px; margin: 0 auto; }
+
+    /* Final CTA */
+    .final-cta-section { background: var(--color-accent); }
+    .final-cta-inner { max-width: 640px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 20px; align-items: center; }
+    .final-cta-inner h2 { color: var(--color-white); }
+    .final-cta-inner p { color: rgba(255,255,255,.85); font-size: 1.0625rem; }
+    .final-cta-inner .btn-accent { background: var(--color-white); color: var(--color-accent); }
+    .final-cta-inner .btn-accent:hover { background: #fff7ed; }
+    .final-microcopy { font-size: .8125rem; color: rgba(255,255,255,.7); }
+  </style>
+
+  <script>
+    // Sticky mobile CTA: show after 50% scroll
+    const stickyCta = document.getElementById('sticky-cta');
+    if (stickyCta) {
+      const show = () => {
+        const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+        if (scrolled > 0.5) {
+          stickyCta.style.display = 'flex';
+          stickyCta.removeAttribute('aria-hidden');
+        } else {
+          stickyCta.style.display = '';
+          stickyCta.setAttribute('aria-hidden', 'true');
+        }
+      };
+      window.addEventListener('scroll', show, { passive: true });
+    }
+  </script>
+</Layout>
