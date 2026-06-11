@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Disallow: /merci-guide/
+
+Sitemap: https://tunnelneuf.fr/sitemap-index.xml
